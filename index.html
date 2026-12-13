@@ -41,6 +41,8 @@ button:focus-visible{outline:.15rem solid var(--gold);outline-offset:.12rem}
 .eyebrow{margin-bottom:.15rem;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ffcf5c;color:var(--gold)}
 .who h1{font-family:Verdana,sans-serif;font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1.05;letter-spacing:.01em}
 .tag{display:none}
+.info{margin-top:.25rem;font-size:.7rem;line-height:1.3;color:#aab1d1;color:var(--dim)}
+.info:empty{display:none}
 .prog{flex:none}
 .status,.sum{margin-bottom:.5rem}
 .lvrow{font-size:1rem}
@@ -91,6 +93,7 @@ button:focus-visible{outline:.15rem solid var(--gold);outline-offset:.12rem}
 .eyebrow{margin-bottom:.3rem;font-size:.85rem}
 .who h1{font-size:2.3rem}
 .tag{display:block;margin-top:.5rem;font-size:1rem;color:#aab1d1;color:var(--dim)}
+.info{margin-top:.5rem;font-size:.85rem}
 .prog{position:absolute;left:25rem;top:0;width:37rem}
 .status,.sum{margin-bottom:.8rem}
 .lvrow{font-size:1.2rem}.lvrow b{font-size:1.6rem}
@@ -116,7 +119,7 @@ button:focus-visible{outline:.15rem solid var(--gold);outline-offset:.12rem}
 <div class="frame">
 <div class="who">
 <div class="photo none" id="photo"><img id="photoImg" alt=""><span class="cat" id="catHome"></span></div>
-<div class="bt"><div class="eyebrow" id="eyebrow" hidden></div><h1 id="nameMain">Times Table Stars</h1><p class="tag" id="tag">Light up the sky, one fact at a time.</p></div>
+<div class="bt"><div class="eyebrow" id="eyebrow" hidden></div><h1 id="nameMain">Times Table Stars</h1><p class="tag" id="tag">Light up the sky, one fact at a time.</p><p class="info" id="info"></p></div>
 </div>
 <div class="prog">
 <div class="status" id="status">
@@ -305,6 +308,20 @@ button:focus-visible{outline:.15rem solid var(--gold);outline-offset:.12rem}
 .row button.sel,.row button.dn,.row button:active{background:#ffcf5c;background:var(--gold)}
 #cardParents .note{margin:.2rem 0 0;font-size:.8rem;color:#aab1d1;color:var(--dim)}
 #cardParents .close{display:block;margin:1rem auto 0}
+#cardParents #saveNote{margin:.3rem 0 .9rem}
+#cardCloud{text-align:left}
+#cardCloud h2{margin-bottom:.5rem;font-family:var(--display);font-weight:800;font-size:1.5rem;line-height:1.1}
+#cardCloud p{margin-bottom:.4rem;font-size:.9rem;line-height:1.38}
+.fl{display:block;margin:.7rem 0 .25rem;font-size:.85rem;font-weight:700}
+.fl .cnt{margin-left:.4rem;font-weight:400;color:#aab1d1;color:var(--dim)}
+.fin{display:block;width:100%;height:2.6rem;padding:0 .6rem;-webkit-box-sizing:border-box;box-sizing:border-box;border:.1rem solid #3b4780;border-color:var(--line);border-radius:.8rem;background:#10173a;background:var(--night);color:#f4ecd8;color:var(--ink);font:inherit;font-size:.9rem;-webkit-user-select:text;user-select:text;-webkit-appearance:none}
+.fin.mono{font-family:Menlo,Consolas,monospace}
+textarea.fin{height:5.2rem;padding:.45rem .6rem;line-height:1.4;resize:none;word-break:break-all;overflow:auto}
+.fin:focus{outline:.15rem solid #ffcf5c;outline-color:var(--gold);outline-offset:.12rem}
+#cardCloud .note{margin:.6rem 0 0;font-size:.78rem;color:#aab1d1;color:var(--dim)}
+#cardCloud .msg{min-height:1.3rem;margin:.7rem 0 0;font-size:.9rem;font-weight:700;color:#ffcf5c;color:var(--gold)}
+.brow{display:flex;flex-wrap:wrap;justify-content:center;margin-top:.5rem}
+.brow button{margin:.5rem .3rem 0;min-width:7rem;background:#10173a;background:var(--night)}
 #cardPin h2{font-family:var(--display);font-weight:800;font-size:1.5rem;line-height:1.1}
 #cardPin p{margin-top:.3rem;font-size:.95rem;color:#aab1d1;color:var(--dim)}
 .pind{display:flex;justify-content:center;margin:.7rem 0 .9rem}
@@ -337,6 +354,8 @@ button:focus-visible{outline:.15rem solid var(--gold);outline-offset:.12rem}
 #cardPin h2{font-size:1.9rem}
 .xeq{font-size:4rem}.xarr{height:12rem}.xtx{font-size:1.3rem}.xst{font-size:1rem}
 #cardParents{width:58rem}.pcols{flex-direction:row}.pcol{flex:1;min-width:0}.pcol+.pcol{margin-left:2.4rem}.pcol+.pcol .row:first-child{border-top:0;padding-top:0}
+#rowCloud{border-top:0;padding-top:0}
+#cardCloud h2{font-size:1.9rem}#cardCloud p{font-size:1.02rem}.fl{font-size:.95rem}.fin{font-size:1rem}
 #cardParents h2{font-size:1.9rem}#cardParents p{font-size:1.02rem}.row{font-size:1.05rem}.row small{font-size:.85rem}
 }
 </style>
@@ -376,6 +395,9 @@ button:focus-visible{outline:.15rem solid var(--gold);outline-offset:.12rem}
 <div class="card" id="cardParents" hidden>
 <div class="pcols">
 <div class="pcol">
+<div class="row" id="rowCloud" hidden><span><span data-t="setCloud">Online progress</span><small id="cloudInfo"></small></span><button type="button" id="btnCloud">Connect</button></div>
+<div class="row" id="rowBak" hidden><span><small id="bakInfo"></small></span><button type="button" id="btnBak" data-t="bakUse">Use that one</button></div>
+<p class="note" id="saveNote">Progress is saved in this browser only.</p>
 <h2 data-t="pTitle">How this game teaches</h2>
 <p><b data-t="p1h">Understand first.</b> <span data-t="p1">Every fact comes with a picture of equal groups and a shortcut built on facts already known.</span></p>
 <p><b data-t="p2h">Recall, not recite.</b> <span data-t="p2">Answers are typed from memory. A missed fact comes back after 2, 4 and 8 other questions, then again on later days.</span></p>
@@ -390,11 +412,21 @@ button:focus-visible{outline:.15rem solid var(--gold);outline-offset:.12rem}
 <div class="row"><span data-t="setBar">Speed bar</span><button type="button" id="btnBar">On</button></div>
 <div class="row"><span><span data-t="setSkip">Skip the current level</span><small id="skipName"></small><small data-t="setSkipNote">Marks its facts as known. The game checks them again.</small></span><button type="button" id="btnSkip" data-t="skipBtn">Skip</button></div>
 <div class="row"><span data-t="setReset">Reset progress</span><button type="button" id="btnReset">Reset</button></div>
-<p class="note" data-t="saved">Progress is saved in this browser only.</p>
 <p class="note" id="statLine"></p>
 </div>
 </div>
 <button type="button" class="close" id="closeParents" data-t="close">Close</button>
+</div>
+<div class="card" id="cardCloud" hidden>
+<h2 data-t="ghTitle">Online progress with GitHub</h2>
+<p data-t="ghIntro">Keeps the progress in a private GitHub repository of yours. Every device where you enter the same key shows the same progress.</p>
+<label class="fl" for="ghRepo" data-t="ghRepo">Private repository (owner/name)</label>
+<input type="text" class="fin" id="ghRepo" maxlength="160" placeholder="owner/stars-data" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+<label class="fl" for="ghToken"><span data-t="ghKey">Access key</span> <span class="cnt" id="ghCount"></span></label>
+<textarea class="fin mono" id="ghToken" rows="3" maxlength="255" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+<p class="note" data-t="ghHow">Create the key on GitHub: Settings, Developer settings, Fine-grained tokens. Give it access to that repository only, with Contents set to Read and write. The key stays in this browser and is sent only to GitHub.</p>
+<p class="msg" id="ghMsg"></p>
+<div class="brow"><button type="button" id="btnGhGo">Connect</button><button type="button" id="btnGhOff" data-t="ghOff" hidden>Disconnect</button><button type="button" id="closeCloud" data-t="close">Close</button></div>
 </div>
 </div>
 
@@ -561,7 +593,7 @@ p2h:'Recall, not recite.',p2:'Answers are typed from memory. A missed fact comes
 p3h:'Accuracy before speed.',p3:'The speed bar only appears on facts that are already answered correctly.',
 p4h:'Little and often.',p4:'One short session a day beats one long session a week.',
 setLen:'Session length (minutes)',setBar:'Speed bar',setSkip:'Skip the current level',setSkipNote:'Marks its facts as known. The game checks them again.',skipBtn:'Skip',
-setReset:'Reset progress',resetBtn:'Reset',confirm:'Tap again to confirm',saved:'Progress is saved in this browser only.',on:'On',off:'Off',del:'Delete',nameLabel:'Player name',tStars:'Stars',daysTxt:'{n} of 7 days',seeAll:'See all',sumLine:'Answers {a} \u00b7 Correct {c} \u00b7 Fast {f} \u00b7 Friends {g}',setPhoto:'Photo',choose:'Choose',remove:'Remove',friends:'Friends',week:'Week',cont:'Continue',newFriend:'New friend!',goldFriend:'Golden friend!',locked:'???',lockHint:'Finish a paw combo to free a friend.',ofFriends:'{n} of 20 friends',golden:'Golden',sGot:'friends',pinAsk:'Enter the PIN',pinNew:'Create a 4-digit PIN for this area',pinWait:'Wait a moment, then try again',setCap:'New friends per day',stat:'Sessions: {s} \u00b7 Friends: {n}/20',playSub:'{m} min \u00b7 friends left today: {n}',playSleep:'The friends are asleep. More tomorrow!',c0:'Surfer Capybara',c1:'Hot Spring Capybara',c2:'Astronaut Capybara',c3:'Gardener Capybara',c4:'Chef Capybara',c5:'Pirate Capybara',c6:'Diver Capybara',c7:'DJ Capybara',c8:'Party Capybara',c9:'Queen Capybara',c10:'Explorer Cat',c11:'Stargazer Cat',c12:'Ballerina Cat',c13:'Wizard Cat',c14:'Painter Cat',c15:'Super Cat',c16:'Scientist Cat',c17:'Detective Cat',c18:'Sleepy Cat',c19:'Skater Cat',
+setReset:'Reset progress',resetBtn:'Reset',confirm:'Tap again to confirm',saved:'Progress is saved in this browser only.',savedCloud:'Progress is saved in your Claude account and shows on all your devices.',loading:'Loading saved progress\u2026',savedGh:'Progress is saved in your GitHub repository {r}.',savedWait:'Looking for the online copy. Until it answers, progress stays in this browser.',savedView:'You are seeing the saved progress. What is played with this account is not saved online.',played:'Played {w}',wToday:'today, {c}',wYest:'yesterday, {c}',wDate:'{d}, {c}',cOn:'saved online',cWait:'connecting\u2026',cOff:'no connection',cErr:'online copy needs attention',cView:'view only',setCloud:'Online progress',cloudNone:'Not connected',bakInfo:'Before it joined the online copy, this device had {s} stars and {f} friends.',bakUse:'Use that one',ghGo:'Connect',ghChange:'Change',ghOff:'Disconnect',ghChecking:'Checking\u2026',ghTitle:'Online progress with GitHub',ghIntro:'Keeps the progress in a private GitHub repository of yours. Every device where you enter the same key shows the same progress.',ghRepo:'Private repository (owner/name)',ghKey:'Access key',ghCount:'{n} characters',ghSaved:'A key is already saved in this browser',ghHow:'Create the key on GitHub: Settings, Developer settings, Fine-grained tokens. Give it access to that repository only, with Contents set to Read and write. The key stays in this browser and is sent only to GitHub.',ghOk:'Connected. Progress is now saved in {r}.',ghEmpty:'Enter the key first.',ghClassic:'Use a fine-grained key (it starts with github_pat_), limited to this one repository.',ghBadRepo:'Write the repository as owner/name.',ghBadKey:'GitHub did not accept this key. Check every character, or create a new key.',ghNoRepo:'This key cannot open that repository. Check the name, and that the key includes it.',ghPublic:'That repository is public. Use a private one, so the progress stays in the family.',ghNoWrite:'This key can read but cannot save. On GitHub, set its Contents permission to Read and write.',ghNet:'GitHub cannot be reached right now. Check the internet connection and try again.',on:'On',off:'Off',del:'Delete',nameLabel:'Player name',tStars:'Stars',daysTxt:'{n} of 7 days',seeAll:'See all',sumLine:'Answers {a} \u00b7 Correct {c} \u00b7 Fast {f} \u00b7 Friends {g}',setPhoto:'Photo',choose:'Choose',remove:'Remove',friends:'Friends',week:'Week',cont:'Continue',newFriend:'New friend!',goldFriend:'Golden friend!',locked:'???',lockHint:'Finish a paw combo to free a friend.',ofFriends:'{n} of 20 friends',golden:'Golden',sGot:'friends',pinAsk:'Enter the PIN',pinNew:'Create a 4-digit PIN for this area',pinWait:'Wait a moment, then try again',setCap:'New friends per day',stat:'Sessions: {s} \u00b7 Friends: {n}/20',playSub:'{m} min \u00b7 friends left today: {n}',playSleep:'The friends are asleep. More tomorrow!',c0:'Surfer Capybara',c1:'Hot Spring Capybara',c2:'Astronaut Capybara',c3:'Gardener Capybara',c4:'Chef Capybara',c5:'Pirate Capybara',c6:'Diver Capybara',c7:'DJ Capybara',c8:'Party Capybara',c9:'Queen Capybara',c10:'Explorer Cat',c11:'Stargazer Cat',c12:'Ballerina Cat',c13:'Wizard Cat',c14:'Painter Cat',c15:'Super Cat',c16:'Scientist Cat',c17:'Detective Cat',c18:'Sleepy Cat',c19:'Skater Cat',
 one:'1 group of {o} is {o}.',ten:'10 \u00d7 {o} is {o} tens: {p}.',double:'2 \u00d7 {o} is double {o}: {o} + {o} = {p}.',
 half:'5 is half of 10. 10 \u00d7 {o} = {t}, and half of {t} is {p}.',tenMinus:'9 \u00d7 {o} is 10 \u00d7 {o} minus one {o}: {t} \u2212 {o} = {p}.',
 doubleDouble:'Double {o} is {d}. Double again: {d} + {d} = {p}.',doublePlus:'3 \u00d7 {o} is double {o} plus one more {o}: {d} + {o} = {p}.',
@@ -582,7 +614,7 @@ p2h:'Lembrar, n\u00e3o recitar.',p2:'A resposta \u00e9 digitada de mem\u00f3ria.
 p3h:'Acerto antes de velocidade.',p3:'A barra de tempo s\u00f3 aparece nas contas que j\u00e1 saem certas.',
 p4h:'Pouco e sempre.',p4:'Uma sess\u00e3o curta por dia vale mais que uma sess\u00e3o longa por semana.',
 setLen:'Dura\u00e7\u00e3o da sess\u00e3o (minutos)',setBar:'Barra de tempo',setSkip:'Pular o n\u00edvel atual',setSkipNote:'Marca as contas do n\u00edvel como sabidas. O jogo confere de novo.',skipBtn:'Pular',
-setReset:'Apagar o progresso',resetBtn:'Apagar',confirm:'Toque de novo para confirmar',saved:'O progresso fica salvo s\u00f3 neste navegador.',on:'Sim',off:'N\u00e3o',del:'Apagar',nameLabel:'Nome de quem joga',tStars:'Estrelas',daysTxt:'{n} de 7 dias',seeAll:'Ver todos',sumLine:'Respostas {a} \u00b7 Certas {c} \u00b7 R\u00e1pidas {f} \u00b7 Bichinhos {g}',setPhoto:'Foto',choose:'Escolher',remove:'Remover',friends:'Bichinhos',week:'Semana',cont:'Continuar',newFriend:'Novo bichinho!',goldFriend:'Bichinho dourado!',locked:'???',lockHint:'Complete um combo de patinhas para libertar um bichinho.',ofFriends:'{n} de 20 bichinhos',golden:'Dourado',sGot:'bichinhos',pinAsk:'Digite a senha',pinNew:'Crie uma senha de 4 d\u00edgitos para esta \u00e1rea',pinWait:'Espere um pouco e tente de novo',setCap:'Bichinhos novos por dia',stat:'Sess\u00f5es: {s} \u00b7 Bichinhos: {n}/20',playSub:'{m} min \u00b7 bichinhos de hoje: {n}',playSleep:'Os bichinhos j\u00e1 dormiram. Amanh\u00e3 tem mais!',c0:'Capivara Surfista',c1:'Capivara do Ofur\u00f4',c2:'Capivara Astronauta',c3:'Capivara Jardineira',c4:'Capivara Cozinheira',c5:'Capivara Pirata',c6:'Capivara Mergulhadora',c7:'Capivara DJ',c8:'Capivara Festeira',c9:'Capivara Rainha',c10:'Gato Explorador',c11:'Gata Astr\u00f4noma',c12:'Gata Bailarina',c13:'Gato M\u00e1gico',c14:'Gata Pintora',c15:'Super Gato',c16:'Gata Cientista',c17:'Gato Detetive',c18:'Gata Dorminhoca',c19:'Gato Skatista',
+setReset:'Apagar o progresso',resetBtn:'Apagar',confirm:'Toque de novo para confirmar',saved:'O progresso fica salvo s\u00f3 neste navegador.',savedCloud:'O progresso fica salvo na sua conta Claude e aparece em todos os seus aparelhos.',loading:'Carregando o progresso\u2026',savedGh:'O progresso fica salvo no seu reposit\u00f3rio {r} do GitHub.',savedWait:'Procurando a c\u00f3pia online. Enquanto ela n\u00e3o responde, o progresso fica neste navegador.',savedView:'Voc\u00ea est\u00e1 vendo o progresso salvo. O que for jogado com esta conta n\u00e3o \u00e9 salvo online.',played:'Jogou {w}',wToday:'hoje, {c}',wYest:'ontem, {c}',wDate:'em {d}, {c}',cOn:'salvo na nuvem',cWait:'conectando\u2026',cOff:'sem conex\u00e3o',cErr:'nuvem precisa de aten\u00e7\u00e3o',cView:'s\u00f3 leitura',setCloud:'Progresso online',cloudNone:'N\u00e3o conectado',bakInfo:'Antes de entrar na c\u00f3pia online, este aparelho tinha {s} estrelas e {f} bichinhos.',bakUse:'Usar esse',ghGo:'Conectar',ghChange:'Trocar',ghOff:'Desconectar',ghChecking:'Verificando\u2026',ghTitle:'Progresso online pelo GitHub',ghIntro:'Guarda o progresso em um reposit\u00f3rio privado seu no GitHub. Todo aparelho onde voc\u00ea digitar a mesma chave mostra o mesmo progresso.',ghRepo:'Reposit\u00f3rio privado (dono/nome)',ghKey:'Chave de acesso',ghCount:'{n} caracteres',ghSaved:'J\u00e1 existe uma chave salva neste navegador',ghHow:'Crie a chave no GitHub: Settings, Developer settings, Fine-grained tokens. D\u00ea acesso s\u00f3 a esse reposit\u00f3rio, com Contents em Read and write. A chave fica neste navegador e s\u00f3 \u00e9 enviada ao GitHub.',ghOk:'Conectado. O progresso agora fica salvo em {r}.',ghEmpty:'Digite a chave primeiro.',ghClassic:'Use uma chave do tipo fine-grained (come\u00e7a com github_pat_), limitada s\u00f3 a esse reposit\u00f3rio.',ghBadRepo:'Escreva o reposit\u00f3rio como dono/nome.',ghBadKey:'O GitHub n\u00e3o aceitou esta chave. Confira letra por letra ou crie outra.',ghNoRepo:'Esta chave n\u00e3o abre esse reposit\u00f3rio. Confira o nome e se a chave inclui esse reposit\u00f3rio.',ghPublic:'Esse reposit\u00f3rio \u00e9 p\u00fablico. Use um privado, para o progresso ficar s\u00f3 com a fam\u00edlia.',ghNoWrite:'Esta chave l\u00ea, mas n\u00e3o grava. No GitHub, deixe a permiss\u00e3o Contents em Read and write.',ghNet:'N\u00e3o deu para falar com o GitHub agora. Confira a internet e tente de novo.',on:'Sim',off:'N\u00e3o',del:'Apagar',nameLabel:'Nome de quem joga',tStars:'Estrelas',daysTxt:'{n} de 7 dias',seeAll:'Ver todos',sumLine:'Respostas {a} \u00b7 Certas {c} \u00b7 R\u00e1pidas {f} \u00b7 Bichinhos {g}',setPhoto:'Foto',choose:'Escolher',remove:'Remover',friends:'Bichinhos',week:'Semana',cont:'Continuar',newFriend:'Novo bichinho!',goldFriend:'Bichinho dourado!',locked:'???',lockHint:'Complete um combo de patinhas para libertar um bichinho.',ofFriends:'{n} de 20 bichinhos',golden:'Dourado',sGot:'bichinhos',pinAsk:'Digite a senha',pinNew:'Crie uma senha de 4 d\u00edgitos para esta \u00e1rea',pinWait:'Espere um pouco e tente de novo',setCap:'Bichinhos novos por dia',stat:'Sess\u00f5es: {s} \u00b7 Bichinhos: {n}/20',playSub:'{m} min \u00b7 bichinhos de hoje: {n}',playSleep:'Os bichinhos j\u00e1 dormiram. Amanh\u00e3 tem mais!',c0:'Capivara Surfista',c1:'Capivara do Ofur\u00f4',c2:'Capivara Astronauta',c3:'Capivara Jardineira',c4:'Capivara Cozinheira',c5:'Capivara Pirata',c6:'Capivara Mergulhadora',c7:'Capivara DJ',c8:'Capivara Festeira',c9:'Capivara Rainha',c10:'Gato Explorador',c11:'Gata Astr\u00f4noma',c12:'Gata Bailarina',c13:'Gato M\u00e1gico',c14:'Gata Pintora',c15:'Super Gato',c16:'Gata Cientista',c17:'Gato Detetive',c18:'Gata Dorminhoca',c19:'Gato Skatista',
 one:'1 grupo de {o} \u00e9 {o}.',ten:'10 \u00d7 {o} s\u00e3o {o} dezenas: {p}.',double:'2 \u00d7 {o} \u00e9 o dobro de {o}: {o} + {o} = {p}.',
 half:'5 \u00e9 metade de 10. 10 \u00d7 {o} = {t}, e metade de {t} \u00e9 {p}.',tenMinus:'9 \u00d7 {o} \u00e9 10 \u00d7 {o} menos um {o}: {t} \u2212 {o} = {p}.',
 doubleDouble:'O dobro de {o} \u00e9 {d}. Dobre de novo: {d} + {d} = {p}.',doublePlus:'3 \u00d7 {o} \u00e9 o dobro de {o} mais um {o}: {d} + {o} = {p}.',
@@ -603,7 +635,7 @@ p2h:'Ricordare, non recitare.',p2:'La risposta si scrive a memoria. Un calcolo s
 p3h:'Prima la precisione, poi la velocit\u00e0.',p3:'La barra del tempo compare solo sui calcoli che riescono gi\u00e0 giusti.',
 p4h:'Poco e spesso.',p4:'Una sessione breve al giorno vale pi\u00f9 di una sessione lunga a settimana.',
 setLen:'Durata della sessione (minuti)',setBar:'Barra del tempo',setSkip:'Salta il livello attuale',setSkipNote:'Segna i suoi calcoli come noti. Il gioco li ricontrolla.',skipBtn:'Salta',
-setReset:'Azzera i progressi',resetBtn:'Azzera',confirm:'Tocca ancora per confermare',saved:'I progressi restano salvati solo in questo browser.',on:'S\u00ec',off:'No',del:'Cancella',nameLabel:'Nome di chi gioca',tStars:'Stelle',daysTxt:'{n} giorni su 7',seeAll:'Vedi tutti',sumLine:'Risposte {a} \u00b7 Giuste {c} \u00b7 Veloci {f} \u00b7 Amici {g}',setPhoto:'Foto',choose:'Scegli',remove:'Rimuovi',friends:'Amici',week:'Settimana',cont:'Continua',newFriend:'Nuovo amico!',goldFriend:'Amico dorato!',locked:'???',lockHint:'Completa una combo di zampette per liberare un amico.',ofFriends:'{n} amici su 20',golden:'Dorato',sGot:'amici',pinAsk:'Inserisci il PIN',pinNew:'Crea un PIN di 4 cifre per questa area',pinWait:'Aspetta un attimo e riprova',setCap:'Nuovi amici al giorno',stat:'Sessioni: {s} \u00b7 Amici: {n}/20',playSub:'{m} min \u00b7 amici di oggi: {n}',playSleep:'Gli amici dormono gi\u00e0. Domani ce ne sono altri!',c0:'Capibara Surfista',c1:'Capibara alle Terme',c2:'Capibara Astronauta',c3:'Capibara Giardiniera',c4:'Capibara Cuoca',c5:'Capibara Pirata',c6:'Capibara Sub',c7:'Capibara DJ',c8:'Capibara Festaiola',c9:'Capibara Regina',c10:'Gatto Esploratore',c11:'Gatta Astronoma',c12:'Gatta Ballerina',c13:'Gatto Mago',c14:'Gatta Pittrice',c15:'Super Gatto',c16:'Gatta Scienziata',c17:'Gatto Detective',c18:'Gatta Dormigliona',c19:'Gatto Skater',
+setReset:'Azzera i progressi',resetBtn:'Azzera',confirm:'Tocca ancora per confermare',saved:'I progressi restano salvati solo in questo browser.',savedCloud:'I progressi restano salvati nel tuo account Claude e compaiono su tutti i tuoi dispositivi.',loading:'Carico i progressi\u2026',savedGh:'I progressi restano salvati nel tuo repository GitHub {r}.',savedWait:'Cerco la copia online. Finch\u00e9 non risponde, i progressi restano in questo browser.',savedView:'Stai vedendo i progressi salvati. Quello che si gioca con questo account non viene salvato online.',played:'Giocato {w}',wToday:'oggi, {c}',wYest:'ieri, {c}',wDate:'il {d}, {c}',cOn:'salvato online',cWait:'connessione\u2026',cOff:'senza connessione',cErr:'copia online da controllare',cView:'sola lettura',setCloud:'Progressi online',cloudNone:'Non collegato',bakInfo:'Prima di unirsi alla copia online, questo dispositivo aveva {s} stelle e {f} amici.',bakUse:'Usa questi',ghGo:'Collega',ghChange:'Cambia',ghOff:'Scollega',ghChecking:'Verifico\u2026',ghTitle:'Progressi online con GitHub',ghIntro:'Conserva i progressi in un tuo repository privato su GitHub. Ogni dispositivo in cui inserisci la stessa chiave mostra gli stessi progressi.',ghRepo:'Repository privato (proprietario/nome)',ghKey:'Chiave di accesso',ghCount:'{n} caratteri',ghSaved:'In questo browser \u00e8 gi\u00e0 salvata una chiave',ghHow:'Crea la chiave su GitHub: Settings, Developer settings, Fine-grained tokens. Dalle accesso solo a quel repository, con Contents su Read and write. La chiave resta in questo browser e viene inviata solo a GitHub.',ghOk:'Collegato. I progressi ora restano salvati in {r}.',ghEmpty:'Inserisci prima la chiave.',ghClassic:'Usa una chiave fine-grained (inizia con github_pat_), limitata a questo solo repository.',ghBadRepo:'Scrivi il repository come proprietario/nome.',ghBadKey:'GitHub non ha accettato questa chiave. Controllala carattere per carattere o creane una nuova.',ghNoRepo:'Questa chiave non apre quel repository. Controlla il nome e che la chiave lo includa.',ghPublic:'Quel repository \u00e8 pubblico. Usane uno privato, cos\u00ec i progressi restano in famiglia.',ghNoWrite:'Questa chiave legge ma non salva. Su GitHub imposta il permesso Contents su Read and write.',ghNet:'GitHub non \u00e8 raggiungibile adesso. Controlla la connessione e riprova.',on:'S\u00ec',off:'No',del:'Cancella',nameLabel:'Nome di chi gioca',tStars:'Stelle',daysTxt:'{n} giorni su 7',seeAll:'Vedi tutti',sumLine:'Risposte {a} \u00b7 Giuste {c} \u00b7 Veloci {f} \u00b7 Amici {g}',setPhoto:'Foto',choose:'Scegli',remove:'Rimuovi',friends:'Amici',week:'Settimana',cont:'Continua',newFriend:'Nuovo amico!',goldFriend:'Amico dorato!',locked:'???',lockHint:'Completa una combo di zampette per liberare un amico.',ofFriends:'{n} amici su 20',golden:'Dorato',sGot:'amici',pinAsk:'Inserisci il PIN',pinNew:'Crea un PIN di 4 cifre per questa area',pinWait:'Aspetta un attimo e riprova',setCap:'Nuovi amici al giorno',stat:'Sessioni: {s} \u00b7 Amici: {n}/20',playSub:'{m} min \u00b7 amici di oggi: {n}',playSleep:'Gli amici dormono gi\u00e0. Domani ce ne sono altri!',c0:'Capibara Surfista',c1:'Capibara alle Terme',c2:'Capibara Astronauta',c3:'Capibara Giardiniera',c4:'Capibara Cuoca',c5:'Capibara Pirata',c6:'Capibara Sub',c7:'Capibara DJ',c8:'Capibara Festaiola',c9:'Capibara Regina',c10:'Gatto Esploratore',c11:'Gatta Astronoma',c12:'Gatta Ballerina',c13:'Gatto Mago',c14:'Gatta Pittrice',c15:'Super Gatto',c16:'Gatta Scienziata',c17:'Gatto Detective',c18:'Gatta Dormigliona',c19:'Gatto Skater',
 one:'1 gruppo da {o} fa {o}.',ten:'10 \u00d7 {o} sono {o} decine: {p}.',double:'2 \u00d7 {o} \u00e8 il doppio di {o}: {o} + {o} = {p}.',
 half:'5 \u00e8 la met\u00e0 di 10. 10 \u00d7 {o} = {t}, e la met\u00e0 di {t} \u00e8 {p}.',tenMinus:'9 \u00d7 {o} \u00e8 10 \u00d7 {o} meno un {o}: {t} \u2212 {o} = {p}.',
 doubleDouble:'Il doppio di {o} \u00e8 {d}. Raddoppia ancora: {d} + {d} = {p}.',doublePlus:'3 \u00d7 {o} \u00e8 il doppio di {o} pi\u00f9 un altro {o}: {d} + {o} = {p}.',
@@ -613,10 +645,10 @@ tenMinusTwo:'8 \u00d7 8 \u00e8 10 \u00d7 8 meno 2 \u00d7 8: 80 \u2212 16 = 64.'}
 
 var KEY='ttstars.v1',SPEED=2500,DEFAULT_NAME="",PIN_HASH="",DEFAULT_PHOTO="",KEY_PHOTO='ttstars.photo',KEY_PIN='ttstars.pin',
 COL={night:'#10173a',line:'#3b4780',ink:'#f4ecd8',dim:'#aab1d1',gold:'#ffcf5c',mint:'#7fe3c0',rose:'#ff9b8a'},
-S=null,G=null,last=null,mode='home',cur=-1,qa=0,qb=0,target=0,buf='',t0=0,locked=false,token=0,startAt=0,endAt=0,fastMs=0,showBar=false,warm=null,lastTouch=0,resetArmed=false,AC=null,sheetMode='',pinBuf='',pinFails=0,pinWait=0,giftAt=0,selCrit=0,photoMem=null,pinMem='',
-started=false,
-raf=window.requestAnimationFrame?function(f){window.requestAnimationFrame(f);}:function(f){setTimeout(f,50);},
-hot=window.claude&&window.claude.hot;
+S=null,G=null,last=null,mode='home',cur=-1,qa=0,qb=0,target=0,buf='',t0=0,locked=false,token=0,startAt=0,endAt=0,fastMs=0,showBar=false,warm=null,lastTouch=0,resetArmed=false,AC=null,sheetMode='',pinBuf='',pinFails=0,pinWait=0,giftAt=0,selCrit=0,photoMem=null,pinMem='',startWait=false,startDue=0,
+GH_API='https://api.github.com',GH_FILE='progress.json',KEY_GH='ttstars.gh',KEY_BAK='ttstars.bak',GH_REPO=/^[A-Za-z0-9_.-]{1,60}\/[A-Za-z0-9_.-]{1,100}$/,GH_TOKEN=/^github_pat_[A-Za-z0-9_]{20,244}$/,
+cloud={kind:'',state:'off',doc:null,gh:null,ready:false,busy:false,dirty:false,timer:0,poll:0,ro:false,halt:false,down:false,asking:false,checking:false,pending:null,err:'',mark:'',sha:'',gen:0,clash:0,fails:0,resub:0,at:0,since:0},
+raf=window.requestAnimationFrame?function(f){window.requestAnimationFrame(f);}:function(f){setTimeout(f,50);};
 
 function $(id){return document.getElementById(id);}
 function hide(el,h){if(h){el.setAttribute('hidden','');}else{el.removeAttribute('hidden');}}
@@ -639,7 +671,6 @@ function load(){
   if(raw){try{o=JSON.parse(raw);}catch(e2){o=null;}}
   return validStore(o)?o:newStore();
 }
-function save(){try{window.localStorage.setItem(KEY,JSON.stringify(S));}catch(e){return;}}
 function fit(){
   var w=window.innerWidth||document.documentElement.clientWidth||320,h=window.innerHeight||document.documentElement.clientHeight||480,
   fs=w>h?Math.min(w/64,h/36):Math.min(w/24,h/44);
@@ -982,7 +1013,388 @@ function buddy(happy){
 }
 function onName(){
   S.name=String($('nameInput').value||'').replace(/\s+/g,' ').replace(/^ | $/g,'').slice(0,24);
-  save();renderHome();
+  if(cloud.kind==='gh'){saveLocal();}else{save();}
+  renderHome();
+}
+/* ---------- saved progress: this browser, plus one online copy when there is one ---------- */
+function cleanNums(a,lo,hi,max){
+  var o=[],i,v;
+  if(a&&a.length){for(i=0;i<a.length&&o.length<max;i++){v=a[i];if(typeof v==='number'&&v>=lo&&v<=hi&&Math.floor(v)===v){o.push(v);}}}
+  return o;
+}
+function normalize(){
+  if(!T[S.lang]){S.lang='en';}
+  if(S.mins!==3&&S.mins!==8){S.mins=5;}
+  if(typeof S.name!=='string'){S.name=DEFAULT_NAME;}
+  S.name=S.name.slice(0,24);
+  if(!S.col||S.col.length!==NCRIT){S.col=zeros(NCRIT);}
+  S.days=cleanNums(S.days,0,1e7,14);
+  if(typeof S.cap!=='number'||!(S.cap>=1)){S.cap=3;}
+  if(typeof S.sessions!=='number'||!(S.sessions>=0)){S.sessions=0;}
+  S.order=cleanNums(S.order,0,NCRIT-1,400);
+  if(typeof S.top!=='number'||!(S.top>=1&&S.top<=MAXLV+1)){S.top=1;}
+  if(typeof S.day!=='number'){S.day=-1;}
+  if(typeof S.dayN!=='number'||!(S.dayN>=0)){S.dayN=0;}
+  if(typeof S.played!=='number'||!(S.played>=0)){S.played=0;}
+  if(typeof S.ts!=='number'||!(S.ts>=0)){S.ts=0;}
+  if(typeof S.rev!=='number'||!(S.rev>=0)){S.rev=0;}
+  if(typeof S.sid!=='string'||!S.sid){S.sid=String(Date.now())+'-'+Math.floor(Math.random()*1e9);}
+}
+function numsOk(a,n,lo,hi){
+  var i;
+  if(!a||a.length!==n){return false;}
+  for(i=0;i<n;i++){if(typeof a[i]!=='number'||!(a[i]>=lo&&a[i]<=hi)){return false;}}
+  return true;
+}
+// A copy that came from outside this browser is checked field by field before it is used.
+function saneRemote(o){
+  var n=FACTS.length;
+  return !!(o&&typeof o==='object'&&numsOk(o.box,n,0,5)&&numsOk(o.seen,n,0,1)&&numsOk(o.due,n,0,1e7)&&
+    (!o.col||numsOk(o.col,NCRIT,0,2))&&typeof o.sid==='string'&&o.sid.length>0&&o.sid.length<80);
+}
+function saveLocal(){try{window.localStorage.setItem(KEY,JSON.stringify(S));}catch(e){return;}}
+function save(){S.rev=(S.rev||0)+1;S.ts=Date.now();saveLocal();cloudSoon();}
+function weight(o){
+  var w=0,i;
+  if(!o||!o.box){return 0;}
+  for(i=0;i<o.box.length;i++){w+=(o.seen&&o.seen[i]?1:0)+(o.box[i]||0);}
+  if(o.col){for(i=0;i<o.col.length;i++){w+=3*(o.col[i]||0);}}
+  return w;
+}
+function markOf(o){return String(o.sid)+'/'+(o.rev||0)+'/'+(o.ts||0);}
+// Language, sound and typing speed belong to each device. With GitHub the name stays on the device too.
+function cloudPack(){
+  var o={},k;
+  for(k in S){
+    if(S.hasOwnProperty(k)&&k!=='lang'&&k!=='sound'&&k!=='base'&&k!=='baseDay'&&(k!=='name'||cloud.kind!=='gh')){o[k]=S[k];}
+  }
+  return JSON.stringify(o);
+}
+// 1: the online copy wins, -1: this browser wins, 0: they are the same.
+// Two copies that never met: the one with more finished sessions wins, then the one with more progress.
+// Same history: the one with more saves wins.
+function cloudCmp(R){
+  var a,b;
+  if(R.sid!==S.sid){
+    a=typeof R.sessions==='number'?R.sessions:0;b=S.sessions||0;
+    if(a!==b){return a>b?1:-1;}
+    return weight(R)>=weight(S)?1:-1;
+  }
+  a=R.rev||0;b=S.rev||0;
+  if(a!==b){return a>b?1:-1;}
+  a=R.ts||0;b=S.ts||0;
+  return a===b?0:(a>b?1:-1);
+}
+function cloudHeard(){cloud.at=Date.now();cloud.asking=false;cloud.down=false;}
+function cloudAdopt(R){
+  var keep={lang:S.lang,sound:S.sound,base:S.base,baseDay:S.baseDay,name:S.name},inp=$('nameInput');
+  if(R.sid!==S.sid&&weight(S)>0){bakSave(S);}
+  S=R;S.lang=keep.lang;S.sound=keep.sound;S.base=keep.base;S.baseDay=keep.baseDay;
+  if(cloud.kind==='gh'){S.name=keep.name;}
+  normalize();saveLocal();cloud.mark=markOf(S);last=null;
+  if(mode==='home'){
+    applyLang();
+    if(sheetMode==='friends'){renderFriends(selCrit);}
+    if(sheetMode==='parents'&&document.activeElement!==inp){inp.value=S.name||'';}
+  }
+}
+function cloudRemote(R){
+  var c;
+  cloudHeard();cloud.ready=true;cloud.state='on';cloud.err='';
+  if(!R){
+    if(weight(S)>0){cloudSoon();}
+  }else{
+    c=cloudCmp(R);
+    if(c>0){if(G){cloud.pending=R;}else{cloud.pending=null;cloudAdopt(R);}}
+    else{cloud.pending=null;if(c<0){cloudSoon();}else{cloud.mark=markOf(S);}}
+  }
+  renderCloud();
+}
+function cloudTick(){cloud.timer=0;cloudPush();}
+function cloudSoon(){
+  if(!cloud.ready||cloud.ro||cloud.halt||cloud.kind===''||cloud.timer){return;}
+  cloud.timer=setTimeout(cloudTick,G?(cloud.kind==='gh'?60000:15000):4000);
+}
+function cloudPush(){
+  if(!cloud.ready||cloud.ro||cloud.halt||cloud.kind===''){return;}
+  if(cloud.pending){if(cloudCmp(cloud.pending)<0){cloud.pending=null;}else{return;}}
+  if(cloud.busy){cloud.dirty=true;return;}
+  if(cloud.mark===markOf(S)){return;}
+  if(cloud.kind==='gh'){ghPush();}else if(cloud.doc){dbPush();}
+}
+function cloudDone(m){
+  cloud.busy=false;cloud.mark=m;cloud.err='';cloud.fails=0;cloudHeard();
+  if(cloud.dirty){cloud.dirty=false;cloudSoon();}
+  renderCloud();
+}
+// End of a session: if a newer online copy arrived meanwhile and still wins, take it; otherwise send this one now.
+function cloudFinish(){
+  var R=cloud.pending;
+  if(cloud.timer){clearTimeout(cloud.timer);cloud.timer=0;}
+  cloud.pending=null;
+  if(R&&cloudCmp(R)>0){cloudAdopt(R);renderCloud();return;}
+  cloudPush();
+}
+// Before a session: ask the online copy once more, unless it answered a moment ago. True means "wait for it".
+function cloudAsk(){
+  var p=null;
+  if(cloud.kind===''||cloud.halt||cloud.down||cloud.state==='off'){return false;}
+  if(Date.now()-cloud.at<20000){return false;}
+  cloud.asking=true;
+  if(cloud.kind==='gh'){ghPull();}
+  else if(cloud.doc){
+    try{p=cloud.doc.get();}catch(e){p=null;}
+    if(p&&typeof p.then==='function'){p.then(dbIn,dbAskFail);}else{cloud.asking=false;}
+  }
+  return cloud.asking;
+}
+
+/* ----- online copy in the Claude account (only inside Claude) ----- */
+function dbIn(snap){
+  var d,R=null;
+  if(!snap||!snap.metadata||snap.metadata.fromCache||snap.metadata.hasPendingWrites){return;}
+  if(snap.exists){
+    d=snap.data();
+    try{R=JSON.parse(String(d&&d.json));}catch(e){R=null;}
+    if(!saneRemote(R)){R=null;}
+  }
+  cloudRemote(R);
+}
+function dbAskFail(){cloud.asking=false;cloud.down=true;}
+function dbGone(){cloud.kind='';cloud.state='off';cloud.ready=false;cloud.doc=null;cloud.err='';cloud.asking=false;renderCloud();}
+function dbErr(e){
+  cloud.asking=false;cloud.ready=false;
+  if(e&&e.code==='unavailable'&&cloud.resub<2){cloud.resub++;cloud.err='cOff';setTimeout(dbListen,30000);renderCloud();return;}
+  dbGone();
+}
+function dbListen(){
+  if(!cloud.doc){return;}
+  try{cloud.doc.onSnapshot(dbIn,dbErr);}catch(e){dbGone();}
+}
+function dbOpen(db){
+  if(!db){dbGone();return;}
+  try{cloud.doc=db.doc('progress/main');}catch(e){cloud.doc=null;}
+  if(!cloud.doc){dbGone();return;}
+  dbListen();
+}
+function dbInit(){
+  var u=null;
+  cloud.kind='db';cloud.state='wait';cloud.since=Date.now();
+  try{u=window.claude.use('db');}catch(e){u=null;}
+  if(!u||typeof u.then!=='function'){dbGone();return;}
+  u.then(dbOpen,dbGone);
+}
+function dbFail(e){
+  var code=e&&e.code;
+  cloud.busy=false;cloud.asking=false;
+  if(code==='invalid_argument'||code==='transform_error'){cloud.ro=true;}
+  else{
+    cloud.err='cOff';cloud.fails=(cloud.fails||0)+1;
+    if(cloud.fails<2&&!cloud.timer){cloud.timer=setTimeout(cloudTick,20000+Math.floor(Math.random()*10000));}
+  }
+  renderCloud();
+}
+function dbPush(){
+  var p=null,m=markOf(S);
+  cloud.busy=true;
+  try{p=cloud.doc.set({json:cloudPack(),rev:S.rev||0,ts:S.ts||0,sid:String(S.sid||'')});}catch(e){p=null;}
+  if(!p||typeof p.then!=='function'){cloud.busy=false;return;}
+  p.then(function(){cloudDone(m);},dbFail);
+}
+
+/* ----- online copy in a private GitHub repository (any browser; the key is typed in by a parent) ----- */
+function ghLoad(){
+  var raw=null,o=null;
+  try{raw=window.localStorage.getItem(KEY_GH);}catch(e1){raw=null;}
+  if(raw){try{o=JSON.parse(raw);}catch(e2){o=null;}}
+  return (o&&typeof o.repo==='string'&&typeof o.token==='string'&&GH_REPO.test(o.repo)&&GH_TOKEN.test(o.token))?{repo:o.repo,token:o.token}:null;
+}
+function ghCall(method,path,token,body,cb){
+  var x=null,done=false;
+  function end(){
+    var j=null,st=0;
+    if(done){return;}
+    done=true;
+    try{st=x.status||0;j=JSON.parse(x.responseText);}catch(e){j=null;}
+    cb(st,j);
+  }
+  try{
+    x=new XMLHttpRequest();
+    x.open(method,GH_API+path,true);
+    x.setRequestHeader('Accept','application/vnd.github+json');
+    x.setRequestHeader('Authorization','Bearer '+token);
+    if(body){x.setRequestHeader('Content-Type','application/json');}
+    x.onreadystatechange=function(){if(x.readyState===4){end();}};
+    x.onerror=end;x.ontimeout=end;
+    x.timeout=20000;
+    x.send(body?JSON.stringify(body):null);
+  }catch(e){
+    if(!done){done=true;setTimeout(function(){cb(0,null);},0);}
+  }
+}
+function ghFile(){return '/repos/'+cloud.gh.repo+'/contents/'+GH_FILE;}
+function ghBad(st,writing,j){
+  var limited=(st===403||st===429)&&j&&/rate limit|abuse/i.test(String(j.message||''));
+  cloud.busy=false;cloud.asking=false;
+  if(st===401){cloud.err='ghBadKey';cloud.halt=true;}
+  else if(st===403&&!limited&&writing){cloud.err='ghNoWrite';cloud.ro=true;}
+  else if((st===403&&!limited)||st===404){cloud.err='ghNoRepo';cloud.halt=true;}
+  else{cloud.err='cOff';cloud.down=true;}
+  renderCloud();
+}
+function ghPull(){
+  var gen=cloud.gen;
+  if(cloud.kind!=='gh'||cloud.halt||cloud.busy){return;}
+  cloud.busy=true;
+  ghCall('GET',ghFile()+'?t='+Date.now(),cloud.gh.token,null,function(st,j){
+    var R=null;
+    if(gen!==cloud.gen){return;}
+    cloud.busy=false;
+    if(st===200&&j&&typeof j.content==='string'){
+      cloud.sha=String(j.sha||'');
+      try{R=JSON.parse(decodeURIComponent(escape(window.atob(j.content.replace(/\s/g,'')))));}catch(e){R=null;}
+      if(!saneRemote(R)){R=null;}
+      cloudRemote(R);
+    }else if(st===404){cloud.sha='';cloudRemote(null);}
+    else{ghBad(st,false,j);}
+    if(cloud.dirty&&!cloud.halt){cloud.dirty=false;cloudSoon();}
+  });
+}
+function ghPush(){
+  var gen=cloud.gen,m=markOf(S),body={message:'Update progress',content:window.btoa(unescape(encodeURIComponent(cloudPack())))};
+  if(cloud.sha){body.sha=cloud.sha;}
+  cloud.busy=true;
+  ghCall('PUT',ghFile(),cloud.gh.token,body,function(st,j){
+    if(gen!==cloud.gen){return;}
+    if((st===200||st===201)&&j&&j.content&&j.content.sha){cloud.sha=String(j.content.sha);cloud.clash=0;cloudDone(m);}
+    else if((st===409||st===422)&&cloud.clash<3){cloud.busy=false;cloud.clash++;cloud.dirty=false;ghPull();}
+    else{ghBad(st,true,j);}
+  });
+}
+function ghTick(){
+  cloud.poll=setTimeout(ghTick,45000);
+  if(cloud.kind==='gh'&&!cloud.halt&&mode==='home'&&!G&&!document.hidden){ghPull();}
+}
+function ghWake(){
+  if(cloud.kind==='gh'&&!cloud.halt&&mode==='home'&&!G&&!document.hidden&&Date.now()-cloud.at>10000){ghPull();}
+}
+function ghStart(cfg){
+  cloud.gen++;cloud.kind='gh';cloud.gh=cfg;cloud.state='wait';cloud.ready=false;cloud.halt=false;cloud.ro=false;cloud.down=false;cloud.err='';cloud.sha='';
+  cloud.busy=false;cloud.dirty=false;cloud.pending=null;cloud.mark='';cloud.clash=0;cloud.at=0;cloud.since=Date.now();
+  if(cloud.poll){clearTimeout(cloud.poll);}
+  cloud.poll=setTimeout(ghTick,45000);
+  setTimeout(renderCloud,10500);
+  ghPull();renderCloud();
+}
+function ghStop(){
+  cloud.gen++;cloud.kind='';cloud.gh=null;cloud.state='off';cloud.ready=false;cloud.halt=false;cloud.ro=false;cloud.err='';cloud.sha='';cloud.busy=false;cloud.pending=null;cloud.asking=false;
+  if(cloud.poll){clearTimeout(cloud.poll);cloud.poll=0;}
+  if(cloud.timer){clearTimeout(cloud.timer);cloud.timer=0;}
+  try{window.localStorage.removeItem(KEY_GH);}catch(e){cloud.gh=null;}
+  renderCloud();
+}
+function ghDefaultRepo(){
+  var m=/^([a-z0-9-]+)\.github\.io$/i.exec(String(window.location.hostname||''));
+  return m?m[1]+'/stars-data':'';
+}
+function ghMsg(key,o){$('ghMsg').textContent=key?t(key,o):'';}
+function renderGh(){
+  var n=String($('ghToken').value||'').replace(/\s/g,'').length,on=cloud.kind==='gh';
+  $('ghCount').textContent=n?t('ghCount',{n:n}):'';
+  hide($('btnGhOff'),!on);
+  $('ghToken').setAttribute('placeholder',on?t('ghSaved'):'github_pat_...');
+  $('btnGhGo').textContent=t(cloud.checking?'ghChecking':(on?'ghChange':'ghGo'));
+}
+function openCloud(){
+  $('ghRepo').value=cloud.gh?cloud.gh.repo:ghDefaultRepo();
+  $('ghToken').value='';ghMsg('');
+  openSheet('cloud');renderCloud();
+}
+function ghConnect(){
+  var repo=String($('ghRepo').value||'').replace(/\s/g,'').replace(/^https?:\/\/github\.com\//i,'').replace(/\.git$/i,'').replace(/\/+$/,''),
+  token=String($('ghToken').value||'').replace(/\s/g,'');
+  if(cloud.checking){return;}
+  $('ghRepo').blur();$('ghToken').blur();
+  if(!GH_REPO.test(repo)){ghMsg('ghBadRepo');return;}
+  if(!token){ghMsg('ghEmpty');return;}
+  if(/^gh[a-z]_/.test(token)){ghMsg('ghClassic');return;}
+  if(!GH_TOKEN.test(token)){ghMsg('ghBadKey');return;}
+  cloud.checking=true;ghMsg('ghChecking');renderGh();
+  ghCall('GET','/repos/'+repo+'?t='+Date.now(),token,null,function(st,j){
+    cloud.checking=false;
+    if(sheetMode!=='cloud'){return;}
+    if(st===200&&j&&j['private']===true){
+      try{window.localStorage.setItem(KEY_GH,JSON.stringify({repo:repo,token:token}));}catch(e){st=200;}
+      $('ghRepo').value=repo;$('ghToken').value='';
+      ghStart({repo:repo,token:token});
+      ghMsg('ghOk',{r:repo});
+    }
+    else if(st===200){ghMsg('ghPublic');}
+    else if(st===401){ghMsg('ghBadKey');}
+    else if(st===403||st===404){ghMsg('ghNoRepo');}
+    else{ghMsg('ghNet');}
+    renderGh();
+  });
+}
+function ghLeave(){ghStop();ghMsg('');renderGh();}
+
+/* ----- what this browser had before it took a different online copy: kept once, so a parent can swap back ----- */
+function bakLoad(){
+  var raw=null,o=null;
+  try{raw=window.localStorage.getItem(KEY_BAK);}catch(e1){raw=null;}
+  if(raw){try{o=JSON.parse(raw);}catch(e2){o=null;}}
+  if(!o||!saneRemote(o.store)||!o.store.col||!(Date.now()-(o.at||0)<30*86400000)){return null;}
+  return o.store;
+}
+function bakSave(store){try{window.localStorage.setItem(KEY_BAK,JSON.stringify({at:Date.now(),store:store}));}catch(e){return;}}
+function bakUse(){
+  var b=bakLoad(),cur=S;
+  if(!b||G){return;}
+  bakSave(cur);
+  b.sid=cur.sid;b.rev=cur.rev||0;b.lang=cur.lang;b.sound=cur.sound;b.base=cur.base;b.baseDay=cur.baseDay;b.name=cur.name;
+  S=b;normalize();last=null;save();applyLang();
+}
+
+/* ----- what the family sees about it ----- */
+function hasClaude(){return !!(window.claude&&typeof window.claude.use==='function');}
+function whenText(ts){
+  var d=new Date(ts),day=Math.floor((ts-d.getTimezoneOffset()*60000)/86400000),n=today(),h=d.getHours(),m=d.getMinutes(),dd=d.getDate(),mo=d.getMonth()+1,
+  c=(h<10?'0':'')+h+':'+(m<10?'0':'')+m;
+  if(day===n){return t('wToday',{c:c});}
+  if(day===n-1){return t('wYest',{c:c});}
+  return t('wDate',{d:(dd<10?'0':'')+dd+'/'+(mo<10?'0':'')+mo,c:c});
+}
+function cloudWord(){
+  if(cloud.kind===''){return '';}
+  if(cloud.err){return t(cloud.err==='cOff'?'cOff':'cErr');}
+  if(cloud.ro){return t('cView');}
+  if(cloud.ready){return t('cOn');}
+  return t(Date.now()-cloud.since>10000?'cOff':'cWait');
+}
+function renderInfo(){
+  var a=S.played?t('played',{w:whenText(S.played)}):'',b=cloudWord();
+  $('info').textContent=a+(a&&b?' \u00b7 ':'')+b;
+}
+function renderCloud(){
+  var inGh=cloud.kind==='gh',note='saved',arg=null,hard=!!cloud.err&&cloud.err!=='cOff';
+  if(cloud.kind==='db'){note=cloud.ro?'savedView':(cloud.ready&&!cloud.err?'savedCloud':'savedWait');}
+  else if(inGh){note=hard?cloud.err:(cloud.ro?'ghNoWrite':(cloud.ready&&!cloud.err?'savedGh':'savedWait'));arg={r:cloud.gh.repo};}
+  $('saveNote').textContent=t(note,arg);
+  hide($('rowCloud'),hasClaude());
+  $('cloudInfo').textContent=inGh?cloud.gh.repo:t('cloudNone');
+  $('btnCloud').textContent=t(inGh?'ghChange':'ghGo');
+  if(sheetMode==='cloud'){if(inGh&&hard){ghMsg(cloud.err);}renderGh();}
+  renderInfo();
+}
+function cloudLate(){if(cloud.kind===''&&hasClaude()){dbInit();renderCloud();}}
+function cloudLater(){setTimeout(cloudLate,1500);setTimeout(cloudLate,4000);setTimeout(cloudLate,10000);}
+function cloudInit(){
+  var cfg=null;
+  cloud.since=Date.now();
+  if(hasClaude()){dbInit();}
+  else{cfg=ghLoad();if(cfg){ghStart(cfg);}else{cloudLater();}}
+  setTimeout(renderCloud,10500);
+  renderCloud();
 }
 function getPhoto(){
   var v=photoMem;
@@ -1026,6 +1438,7 @@ function renderHome(){
   hide($('eyebrow'),!named);$('eyebrow').textContent=t('title');
   $('nameMain').textContent=named?S.name:t('title');
   $('tag').textContent=t(last?'back':'tag');
+  renderInfo();
   cls($('photo'),'none',!ph);
   if(ph&&$('photoImg').getAttribute('src')!==ph){$('photoImg').setAttribute('src',ph);}
   $('catHome').innerHTML=catSvg(!!last);
@@ -1057,6 +1470,9 @@ function renderParents(){
   b=$('capSeg').getElementsByTagName('button');
   for(k=0;k<b.length;k++){cls(b[k],'sel',parseInt(b[k].getAttribute('data-cap'),10)===(S.cap||3));}
   $('statLine').textContent=t('stat',{s:S.sessions||0,n:friendsCount(S)});
+  b=bakLoad();hide($('rowBak'),!b);
+  if(b){$('bakInfo').textContent=t('bakInfo',{s:shining(b),f:friendsCount(b)});}
+  renderCloud();
 }
 function applyLang(){
   var els=document.querySelectorAll('[data-t]'),i;
@@ -1075,7 +1491,18 @@ function drawBuf(){
 function reflow(el){return el.offsetWidth;}
 function shake(el){cls(el,'shake',false);reflow(el);cls(el,'shake',true);setTimeout(function(){cls(el,'shake',false);},320);}
 
+function startPoll(){
+  if(cloud.asking&&Date.now()<startDue){setTimeout(startPoll,150);return;}
+  if(cloud.asking){cloud.asking=false;cloud.down=true;}
+  startWait=false;
+  if(mode==='home'&&!G&&sheetMode===''){startNow();}else{renderHome();}
+}
 function startSession(){
+  if(startWait||G){return;}
+  if(cloudAsk()){startWait=true;startDue=Date.now()+6000;$('playSub').textContent=t('loading');setTimeout(startPoll,150);return;}
+  startNow();
+}
+function startNow(){
   token++;G=newSession(today());last=null;locked=false;startAt=0;endAt=0;
   show('play');$('upN').textContent='0';$('timeFill').style.width='0%';cls($('toast'),'on',false);
   if(!S.base||S.baseDay!==G.today){startWarm();}else{begin();}
@@ -1119,7 +1546,7 @@ function warmDone(){
   warm.k++;
   if(warm.k<warm.list.length){warmItem();return;}
   warm.times.sort(function(x,y){return x-y;});
-  S.base=Math.max(500,Math.min(6000,warm.times[1]));S.baseDay=G.today;save();begin();
+  S.base=Math.max(500,Math.min(6000,warm.times[1]));S.baseDay=G.today;saveLocal();begin();
 }
 function toast(lv){
   var el=$('toast');
@@ -1137,7 +1564,7 @@ function submit(){
     if(!good){buf='';drawBuf();shake($('tbox'));return;}
     locked=true;$('tbox').className='box sm good';$('tprompt').textContent=t('got');$('catTeach').innerHTML=catSvg(true);tone([660,880]);later(650,nextQ);return;
   }
-  locked=true;fast=good&&rt<=fastMs;r=applyAnswer(S,G,cur,good,fast);gift=comboStep(S,G,good,r.first,Math.random);save();renderCombo();
+  locked=true;fast=good&&rt<=fastMs;r=applyAnswer(S,G,cur,good,fast);gift=comboStep(S,G,good,r.first,Math.random);S.played=Date.now();save();renderCombo();
   if(!good){$('box').className='box miss';tone([247]);later(500,teach);return;}
   $('box').className='box '+(fast?'fastc':'good');
   $('fb').textContent=t(fast?'fast':'right');$('fb').className='fb '+(fast?'fastc':'good');
@@ -1149,7 +1576,7 @@ function submit(){
 function showMe(){
   var r;
   if(locked||mode!=='ask'){return;}
-  locked=true;r=applyAnswer(S,G,cur,false,false);comboStep(S,G,false,r.first,Math.random);save();renderCombo();teach();
+  locked=true;r=applyAnswer(S,G,cur,false,false);comboStep(S,G,false,r.first,Math.random);S.played=Date.now();save();renderCombo();teach();
 }
 function teach(){
   var f=FACTS[cur],st=strategyOf(f.a,f.b);
@@ -1167,7 +1594,7 @@ function finish(){
     if(S.days.indexOf(g.today)<0){S.days.push(g.today);if(S.days.length>14){S.days=S.days.slice(S.days.length-14);}}
   }
   last=(g&&g.asked)?{asked:g.asked,right:g.right,fast:g.fast,up:g.up,got:g.got.length,changed:g.changed}:null;
-  save();renderHome();show('home');
+  save();cloudFinish();renderHome();show('home');
   if(last){tone([523,659,784]);}
 }
 function loop(){
@@ -1183,7 +1610,7 @@ function loop(){
 function openSheet(which){
   sheetMode=which;
   hide($('cardFact'),which!=='fact');hide($('cardParents'),which!=='parents');hide($('cardPin'),which!=='pin');
-  hide($('cardFriends'),which!=='friends');hide($('cardGift'),which!=='gift');
+  hide($('cardFriends'),which!=='friends');hide($('cardGift'),which!=='gift');hide($('cardCloud'),which!=='cloud');
   cls($('sheet'),'on',true);
 }
 function closeSheet(){
@@ -1213,11 +1640,11 @@ function skipLevel(){
 function resetProgress(){
   var n;
   if(!resetArmed){resetArmed=true;renderParents();return;}
-  n=newStore();n.lang=S.lang;n.sound=S.sound;n.bar=S.bar;n.mins=S.mins;n.name=S.name;n.cap=S.cap;
+  n=newStore();n.lang=S.lang;n.sound=S.sound;n.bar=S.bar;n.mins=S.mins;n.name=S.name;n.cap=S.cap;n.sid=S.sid;n.rev=S.rev;
   S=n;last=null;resetArmed=false;save();renderHome();renderParents();
 }
 function bindKey(el){var k=el.getAttribute('data-k');tap(el,function(){if(k==='b'){back();}else if(k==='o'){ok();}else{digit(k);}});}
-function bindLang(el){tap(el,function(){S.lang=el.getAttribute('data-lang');save();applyLang();});}
+function bindLang(el){tap(el,function(){S.lang=el.getAttribute('data-lang');saveLocal();applyLang();});}
 function bindLen(el){tap(el,function(){S.mins=parseInt(el.getAttribute('data-min'),10);save();renderParents();renderHome();});}
 function onKey(e){
   var k=e.keyCode||e.which,d=(k>=48&&k<=57)?k-48:((k>=96&&k<=105)?k-96:-1);
@@ -1239,7 +1666,7 @@ function bind(){
   b=$('lenSeg').getElementsByTagName('button');
   for(i=0;i<b.length;i++){bindLen(b[i]);}
   tap($('btnPlay'),startSession);tap($('btnStop'),finish);tap($('btnShow'),showMe);
-  tap($('btnSound'),function(){S.sound=S.sound?0:1;save();renderHome();tone([660,880]);});
+  tap($('btnSound'),function(){S.sound=S.sound?0:1;saveLocal();renderHome();tone([660,880]);});
   tap($('btnParents'),parentsGate);
   b=$('pinKeys').getElementsByTagName('button');
   for(i=0;i<b.length;i++){bindPin(b[i]);}
@@ -1254,6 +1681,11 @@ function bind(){
   tap($('btnBar'),function(){S.bar=S.bar?0:1;save();renderParents();});
   tap($('btnSkip'),skipLevel);tap($('btnReset'),resetProgress);
   tap($('closeFact'),closeSheet);tap($('closeParents'),closeSheet);
+  tap($('btnCloud'),openCloud);tap($('btnBak'),bakUse);tap($('btnGhGo'),ghConnect);tap($('btnGhOff'),ghLeave);tap($('closeCloud'),openParents);
+  $('ghToken').addEventListener('input',renderGh,false);
+  $('ghToken').addEventListener('keydown',function(e){if((e.keyCode||e.which)===13){e.preventDefault();ghConnect();}},false);
+  document.addEventListener('visibilitychange',ghWake,false);
+  window.addEventListener('focus',ghWake,false);
   tap($('chart'),chartTap);
   sheet.addEventListener('touchstart',function(e){if(e.target===sheet){lastTouch=Date.now();e.preventDefault();closeSheet();}},false);
   sheet.addEventListener('click',function(e){if(e.target===sheet&&Date.now()-lastTouch>=700){closeSheet();}},false);
@@ -1261,25 +1693,13 @@ function bind(){
   window.addEventListener('resize',fit,false);
   window.addEventListener('orientationchange',function(){setTimeout(fit,200);},false);
 }
-function start(data){
-  S=(data&&validStore(data.store))?data.store:load();
-  if(!T[S.lang]){S.lang='en';}
-  if(S.mins!==3&&S.mins!==8){S.mins=5;}
-  if(typeof S.name!=='string'){S.name=DEFAULT_NAME;}
-  if(!S.col||S.col.length!==NCRIT){S.col=zeros(NCRIT);}
-  if(!S.days||!S.days.push){S.days=[];}
-  if(typeof S.cap!=='number'||S.cap<1){S.cap=3;}
-  S.sessions=S.sessions||0;
-  if(!S.order||!S.order.push){S.order=[];}
+function start(){
+  S=load();
+  normalize();
   $('upStar').innerHTML=mini('b4');
-  fit();bind();applyLang();loop();
+  fit();bind();applyLang();loop();cloudInit();
 }
-function boot(data){if(started){return;}started=true;start(data||{});}
-if(hot&&hot.snapshot){try{hot.snapshot(function(){return {store:S};});}catch(e1){hot=null;}}
-if(hot&&hot.ready){
-  try{hot.ready(boot);}catch(e2){boot({});}
-  setTimeout(function(){boot({});},1500);
-}else{boot((hot&&hot.data)||{});}
+start();
 })();
 </script>
 </body>
